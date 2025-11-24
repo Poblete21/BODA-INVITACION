@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda - Confirmación</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes Google: Playfair Display (Serifa elegante) y Lato (Sans serif limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Iconos Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'wedding-gold': '#C5A059',
+                        'wedding-gold-dark': '#A6823F',
+                        'wedding-cream': '#F9F7F2',
+                        'wedding-text': '#2C2C2C'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F7F2; /* Cream background */
+            color: #2C2C2C;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(to right, #C5A059, #E5C580, #C5A059);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-elegant {
+            transition: all 0.3s ease;
+        }
+        .btn-elegant:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(197, 160, 89, 0.3);
+        }
+        /* Animaciones suaves */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Sidebar transition */
+        #sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .hidden-sidebar {
+            transform: translateX(-100%);
+        }
+        .visible-sidebar {
+            transform: translateX(0);
+        }
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 p-6 flex justify-between items-center bg-wedding-cream/90 backdrop-blur-sm">
+        <button onclick="toggleSidebar()" class="text-wedding-gold-dark hover:text-wedding-gold transition-colors p-2">
+            <i class="ph ph-list text-3xl"></i>
+        </button>
+        <div class="text-wedding-gold font-serif italic text-lg opacity-80">
+            14 . 05 . 26
+        </div>
+    </nav>
+
+    <!-- Sidebar Overlay -->
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 z-40 hidden transition-opacity opacity-0"></div>
+
+    <!-- Sidebar Menu -->
+    <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-white z-50 shadow-2xl hidden-sidebar flex flex-col border-r border-wedding-gold/20">
+        <div class="p-8 border-b border-wedding-gold/10 text-center">
+            <h2 class="font-serif text-2xl text-wedding-gold-dark">Menú</h2>
+        </div>
+        <nav class="flex-1 py-6 px-4 space-y-2">
+            <button onclick="showPage('home')" class="w-full text-left px-4 py-3 rounded hover:bg-wedding-cream text-wedding-text hover:text-wedding-gold-dark transition flex items-center gap-3">
+                <i class="ph ph-house text-xl"></i> Página Principal
+            </button>
+            <button onclick="showPage('guests')" class="w-full text-left px-4 py-3 rounded hover:bg-wedding-cream text-wedding-text hover:text-wedding-gold-dark transition flex items-center gap-3">
+                <i class="ph ph-users text-xl"></i> Lista de Invitados
+            </button>
+        </nav>
+        <div class="p-4 text-center text-xs text-gray-400 font-serif">
+            &copy; 2026 Wedding Planner
+        </div>
+    </aside>
+
+    <!-- CONTENT: HOME PAGE -->
+    <main id="page-home" class="flex-grow flex flex-col items-center justify-center p-6 pt-24 fade-in block">
+        
+        <div class="max-w-2xl w-full text-center space-y-8">
+            <!-- Decorative Icon -->
+            <div class="text-wedding-gold mb-4 flex justify-center">
+                <i class="ph ph-rings-wedding text-5xl"></i>
+            </div>
+
+            <!-- Title -->
+            <h1 class="font-serif text-5xl md:text-6xl text-wedding-text tracking-tight">
+                ¡Nos casamos!
+            </h1>
+
+            <!-- Couple Names & Date -->
+            <div class="space-y-4">
+                <p class="text-xl md:text-2xl text-gray-600 font-light">
+                    Somos <span class="font-serif text-wedding-gold-dark text-2xl md:text-3xl mx-1">Alejandro</span> y <span class="font-serif text-wedding-gold-dark text-2xl md:text-3xl mx-1">Beatriz</span>
+                </p>
+                <div class="h-px w-24 bg-wedding-gold mx-auto my-6"></div>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    Y vamos a celebrar nuestra boda el día <br>
+                    <span class="font-serif text-xl font-bold">14 de mayo de 2026</span> <br>
+                    en la Iglesia de San Basilio y Finca Promenade.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10 w-full max-w-md mx-auto">
+                <button onclick="openInfoModal()" class="btn-elegant border border-wedding-gold text-wedding-gold-dark hover:bg-wedding-gold hover:text-white font-serif py-3 px-8 rounded-sm uppercase tracking-widest text-sm w-full">
+                    Más Información
+                </button>
+                <button onclick="scrollToRSVP()" class="btn-elegant bg-wedding-gold text-white hover:bg-wedding-gold-dark font-serif py-3 px-8 rounded-sm uppercase tracking-widest text-sm shadow-lg w-full">
+                    Confirmar Asistencia
+                </button>
+            </div>
+        </div>
+
+        <!-- RSVP Form Section -->
+        <div id="rsvp-section" class="w-full max-w-lg mt-24 bg-white p-8 md:p-12 shadow-xl border border-wedding-gold/20 rounded-sm relative">
+            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white px-4 text-wedding-gold">
+                <i class="ph ph-heart-straight text-2xl"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-center text-wedding-text mb-2">Confirmar Asistencia</h3>
+            <p class="text-center text-gray-500 text-sm mb-8">Por favor, rellena tus datos para añadirte a la lista.</p>
+
+            <form id="rsvpForm" onsubmit="handleRSVP(event)" class="space-y-6">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Nombre y Apellidos</label>
+                    <input type="text" id="guestName" required 
+                        class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-wedding-gold transition-colors bg-transparent text-lg font-serif placeholder-gray-300"
+                        placeholder="Ej. Juan Pérez">
+                </div>
+                
+                <button type="submit" class="w-full bg-wedding-text text-white font-serif py-3 hover:bg-wedding-gold transition-colors duration-300 uppercase tracking-widest text-sm">
+                    Enviar Confirmación
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- CONTENT: GUEST LIST PAGE -->
+    <main id="page-guests" class="flex-grow flex-col items-center justify-start p-6 pt-24 hidden min-h-screen">
+        <div class="max-w-3xl w-full">
+            <h2 class="font-serif text-4xl text-center text-wedding-gold-dark mb-12">Lista de Invitados</h2>
+            
+            <div class="bg-white shadow-lg border border-wedding-gold/10 rounded-sm overflow-hidden">
+                <div class="p-6 bg-wedding-cream border-b border-wedding-gold/10 flex justify-between items-center">
+                    <span class="font-serif text-xl text-gray-700">Asistentes Confirmados</span>
+                    <span id="guest-count" class="bg-wedding-gold text-white text-xs px-2 py-1 rounded-full">0</span>
+                </div>
+                
+                <ul id="guest-list-ul" class="divide-y divide-gray-100">
+                    <!-- Guest items will be injected here -->
+                    <li class="p-8 text-center text-gray-400 italic">No hay invitados confirmados aún.</li>
+                </ul>
+            </div>
+            
+            <div class="mt-8 text-center">
+                 <button onclick="showPage('home')" class="text-wedding-gold-dark hover:underline font-serif">Volver al inicio</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- INFO MODAL -->
+    <div id="info-modal" class="fixed inset-0 z-[60] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity opacity-0 modal-backdrop" onclick="closeInfoModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="absolute right-0 top-0 h-full w-full md:w-[500px] bg-white shadow-2xl overflow-y-auto transform translate-x-full transition-transform duration-300 modal-panel">
+            <div class="p-8 md:p-12">
+                <button onclick="closeInfoModal()" class="absolute top-6 right-6 text-gray-400 hover:text-wedding-gold">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+
+                <h2 class="font-serif text-3xl text-wedding-gold-dark mb-8">Detalles de la Boda</h2>
+
+                <div class="space-y-10">
+                    <!-- Item 1: Ceremonia -->
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="ph ph-church text-2xl text-wedding-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl text-gray-800">Ceremonia Religiosa</h3>
+                            <p class="text-wedding-gold font-bold text-sm mb-1">12:00 PM</p>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Iglesia de San Basilio.<br>
+                                Acto solemne. A la salida habrá lanzamiento de arroz y bienvenida.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Celebración -->
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="ph ph-wine text-2xl text-wedding-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl text-gray-800">Banquete y Fiesta</h3>
+                            <p class="text-wedding-gold font-bold text-sm mb-1">14:00 PM - 22:30 PM</p>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Finca Promenade.<br>
+                                Cóctel de bienvenida, almuerzo, música en vivo y zona infantil.
+                            </p>
+                        </div>
+                    </div>
+
+                     <!-- Item 3: Transporte -->
+                     <div class="flex gap-4">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="ph ph-bus text-2xl text-wedding-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl text-gray-800">Transporte</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mt-1">
+                                Autobuses disponibles desde la Iglesia a Promenade (13:30).<br>
+                                <strong>Regreso (23:00):</strong><br>
+                                - Opción A: A "La Redonda" (para seguir la fiesta).<br>
+                                - Opción B: A "La Pérgola de San Basilio" (fin de fiesta).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: After Party -->
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="ph ph-confetti text-2xl text-wedding-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl text-gray-800">After Party</h3>
+                            <p class="text-wedding-gold font-bold text-sm mb-1">23:30 PM</p>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Discoteca Invernadero (Mercado de Correos). Para los más fiesteros.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-gray-100 text-center">
+                    <p class="font-serif text-gray-500 italic">"Esperamos compartir este día tan especial contigo."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-wedding-text text-white px-6 py-3 rounded shadow-lg flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-10 z-[70]">
+        <i class="ph ph-check-circle text-wedding-gold"></i>
+        <span id="toast-message">Mensaje</span>
+    </div>
+
+    <script>
+        // --- LOGIC ---
+
+        const STORAGE_KEY = 'wedding_guests_demo';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGuestList();
+        });
+
+        // 1. Navigation & UI Logic
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            
+            if (sidebar.classList.contains('hidden-sidebar')) {
+                // Open
+                sidebar.classList.remove('hidden-sidebar');
+                sidebar.classList.add('visible-sidebar');
+                overlay.classList.remove('hidden');
+                // Small delay to allow display:block to apply before opacity transition
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                // Close
+                sidebar.classList.add('hidden-sidebar');
+                sidebar.classList.remove('visible-sidebar');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function showPage(pageId) {
+            // Close sidebar if open
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('visible-sidebar')) {
+                toggleSidebar();
+            }
+
+            // Hide all pages
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-guests').classList.add('hidden');
+            document.getElementById('page-home').classList.remove('flex'); // remove flex to hide completely
+            document.getElementById('page-guests').classList.remove('flex');
+
+            // Show selected
+            const selected = document.getElementById(`page-${pageId}`);
+            selected.classList.remove('hidden');
+            selected.classList.add('flex'); // Restore flex layout
+            
+            // Re-render list if going to guests page
+            if (pageId === 'guests') {
+                renderGuestList();
+            }
+
+            window.scrollTo(0,0);
+        }
+
+        function scrollToRSVP() {
+            document.getElementById('rsvp-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 2. Modal Logic
+        function openInfoModal() {
+            const modal = document.getElementById('info-modal');
+            const backdrop = modal.querySelector('.modal-backdrop');
+            const panel = modal.querySelector('.modal-panel');
+            
+            modal.classList.remove('hidden');
+            // Trigger animation
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('info-modal');
+            const backdrop = modal.querySelector('.modal-backdrop');
+            const panel = modal.querySelector('.modal-panel');
+
+            backdrop.classList.add('opacity-0');
+            panel.classList.add('translate-x-full');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 3. Guest List Logic (LocalStorage)
+        function getGuests() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function handleRSVP(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('guestName');
+            const name = nameInput.value.trim();
+
+            if (name) {
+                const guests = getGuests();
+                guests.push({
+                    id: Date.now(),
+                    name: name,
+                    date: new Date().toLocaleDateString()
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+                
+                nameInput.value = '';
+                showToast(`¡Gracias ${name}! Asistencia confirmada.`);
+            }
+        }
+
+        function renderGuestList() {
+            const guests = getGuests();
+            const listEl = document.getElementById('guest-list-ul');
+            const countEl = document.getElementById('guest-count');
+            
+            countEl.textContent = guests.length;
+            listEl.innerHTML = '';
+
+            if (guests.length === 0) {
+                listEl.innerHTML = '<li class="p-8 text-center text-gray-400 italic font-serif">Aún no hay invitados confirmados.</li>';
+                return;
+            }
+
+            guests.forEach((guest, index) => {
+                const li = document.createElement('li');
+                li.className = 'p-4 flex justify-between items-center hover:bg-gray-50 transition-colors';
+                li.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="font-serif text-wedding-gold font-bold text-lg">${index + 1}.</span>
+                        <span class="text-gray-800 font-medium">${guest.name}</span>
+                    </div>
+                    <button onclick="deleteGuest(${guest.id})" class="text-gray-300 hover:text-red-400 transition-colors" title="Eliminar">
+                        <i class="ph ph-trash"></i>
+                    </button>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        function deleteGuest(id) {
+            let guests = getGuests();
+            guests = guests.filter(g => g.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+            renderGuestList();
+            showToast('Invitado eliminado de la lista');
+        }
+
+        // 4. Toast Utility
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            
+            toast.classList.remove('opacity-0', 'translate-y-10');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10');
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
